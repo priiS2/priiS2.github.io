@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>TRAMA — Pri Piriquita</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: black;
+  color: white;
+  overflow: hidden;
+}
+
+/* FUNDO COM IMAGEM */
+.bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url('https://i.imgur.com/SEU-LINK-AQUI.jpg') center/cover no-repeat;
+  opacity: 0.35;
+  filter: contrast(120%) saturate(120%);
+}
+
+/* CONTEÚDO */
+.container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* TÍTULO */
+h1 {
+  font-size: 4em;
+  letter-spacing: 10px;
+}
+
+/* BOTÕES */
+.btn {
+  display: block;
+  margin: 20px auto;
+  padding: 15px;
+  width: 250px;
+  background: hotpink;
+  border-radius: 30px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: deeppink;
+}
+
+/* LETRAS PISCANDO */
+.lyrics {
+  position: absolute;
+  width: 100%;
+  top: 20%;
+  text-align: center;
+  font-size: 1.2em;
+  opacity: 0.2;
+  animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+  0% {opacity: 0.2;}
+  50% {opacity: 0.6;}
+  100% {opacity: 0.2;}
+}
+
+/* FORM FEAT */
+.form {
+  display: none;
+  position: fixed;
+  background: rgba(0,0,0,0.9);
+  width: 100%;
+  height: 100%;
+  top: 0;
+}
+
+.form-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+input, textarea {
+  display: block;
+  margin: 10px;
+  padding: 10px;
+  width: 250px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="lyrics">
+  CAI MINHA PRESSÃO • TRAMA • PRI • PIRIQUITA • FAMA • PRESSÃO
+</div>
+
+<div class="container">
+  <h1>TRAMA</h1>
+  <p>novo single</p>
+
+  <a class="btn" href="#musica">OUVIR</a>
+  <a class="btn" onclick="abrirForm()">QUERO FAZER FEAT</a>
+</div>
+
+<!-- PLAYER -->
+<div id="musica" style="position:fixed; bottom:20px; width:100%; text-align:center;">
+  <iframe width="300" height="170" 
+  src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+  frameborder="0"></iframe>
+</div>
+
+<!-- FORM FEAT -->
+<div class="form" id="form">
+  <div class="form-box">
+    <h2>FEAT EM TRAMA</h2>
+    <input type="text" placeholder="Seu nome artístico">
+    <input type="text" placeholder="Instagram ou contato">
+    <textarea placeholder="Por que você merece esse feat?"></textarea>
+    <button onclick="fecharForm()">Enviar</button>
+  </div>
+</div>
+
+<script>
+function abrirForm() {
+  document.getElementById("form").style.display = "block";
+}
+
+function fecharForm() {
+  document.getElementById("form").style.display = "none";
+}
+</script>
+
+</body>
+</html>
